@@ -87,7 +87,7 @@ wss.on("connection", (ws) => {
   let isProcessing = false;
   const history = [];
 
-  // Deepgram bağlantısını başlat (WebM/Opus değil, doğrudan ham PCM16 veya linear16 16kHz)
+  // Deepgram bağlantısını başlat (ham PCM16 / linear16 16kHz)
   const dgUrl =
     "wss://api.deepgram.com/v1/listen?model=nova-2&language=tr&encoding=linear16&sample_rate=16000&punctuate=true&endpointing=500";
 
@@ -312,5 +312,5 @@ app.get("/", (req, res) => {
 
 const PORT = process.env.PORT || 3000;
 server.listen(PORT, () => {
-  console.log(\`Sunucu \${PORT} portunda çalışıyor\`);
+  console.log(`Sunucu ${PORT} portunda çalışıyor`);
 });
